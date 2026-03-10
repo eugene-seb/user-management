@@ -4,10 +4,20 @@ export const routes: Routes = [
   {
     path: '',
     redirectTo: 'users',
-    pathMatch: 'full',
+    pathMatch: 'full'
+  },
+  {
+    path: 'login',
+    loadChildren: () =>
+      import('./layout/auth-layout/auth-layout.routes').then(r => r.AUTH_LAYOUT_ROUTES)
+  },
+  {
+    path: '',
+    loadChildren: () =>
+      import('./layout/main-layout/main-layout.routes').then(r => r.MAIN_LAYOUT_ROUTES)
   },
   {
     path: '**',
-    redirectTo: 'users',
-  },
+    redirectTo: 'users'
+  }
 ];

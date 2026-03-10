@@ -1,0 +1,35 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { SidebarComponent } from './sidebar/sidebar.component';
+import { TopbarComponent } from './topbar/topbar.component';
+
+@Component({
+  selector: 'app-main-layout',
+  standalone: true,
+  imports: [RouterOutlet, SidebarComponent, TopbarComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="flex h-screen overflow-hidden bg-gray-50">
+      <!-- Sidebar -->
+      <app-sidebar [expanded]="sidebarExpanded()" />
+
+      <!-- Main content area -->
+      <div class="flex flex-col flex-1 overflow-hidden">
+        <!-- Topbar -->
+        <app-topbar (sidebarToggle)="toggleSidebar()" />
+
+        <!-- Page content -->
+        <main class="flex-1 overflow-y-auto p-6">
+          <router-outlet />
+        </main>
+      </div>
+    </div>
+  `,
+})
+export class MainLayoutComponent {
+  readonly sidebarExpanded = signal(true);
+
+  toggleSidebar(): void {
+    this.sidebarExpanded.update((v) => !v);
+  }
+}
