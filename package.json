@@ -2,10 +2,11 @@
   "name": "user-management",
   "version": "0.0.0",
   "scripts": {
+    "dev": "concurrently \"npm run api\" \"npm start\" --names \"API,NG\" --prefix-colors \"bgGreen.bold,bgBlue.bold\"",
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development",
+    "api": "json-server --port 3000",
     "test": "ng test"
   },
   "prettier": {

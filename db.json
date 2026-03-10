@@ -1,0 +1,53 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "firstName": "Alice",
+      "lastName": "Martin",
+      "email": "alice@demo.com",
+      "role": "admin",
+      "status": "active",
+      "createdAt": "2024-01-15"
+    },
+    {
+      "id": "2",
+      "firstName": "Bob",
+      "lastName": "Smith",
+      "email": "bob@demo.com",
+      "role": "viewer",
+      "status": "active",
+      "createdAt": "2024-02-20"
+    },
+    {
+      "id": "3",
+      "firstName": "Carol",
+      "lastName": "Jones",
+      "email": "carol@demo.com",
+      "role": "viewer",
+      "status": "inactive",
+      "createdAt": "2024-03-10"
+    },
+    {
+      "id": "4",
+      "firstName": "David",
+      "lastName": "Brown",
+      "email": "david@demo.com",
+      "role": "admin",
+      "status": "active",
+      "createdAt": "2024-04-05"
+    },
+    {
+      "id": "5",
+      "firstName": "Eva",
+      "lastName": "White",
+      "email": "eva@demo.com",
+      "role": "viewer",
+      "status": "inactive",
+      "createdAt": "2024-05-18"
+    }
+  ],
+  "auth": [
+    { "id": "1", "email": "admin@demo.com", "password": "admin123", "role": "admin" },
+    { "id": "2", "email": "viewer@demo.com", "password": "viewer123", "role": "viewer" }
+  ]
+}
