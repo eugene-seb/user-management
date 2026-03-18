@@ -10,7 +10,7 @@ export const MAIN_LAYOUT_ROUTES: Routes = [
     children: [
       {
         path: 'users',
-        //loadChildren: () => import('../../features/users/routes').then((r) => r.USERS_ROUTES),
+        loadChildren: () => import('../../features/users/routes').then((r) => r.USERS_ROUTES),
       },
     ],
   },

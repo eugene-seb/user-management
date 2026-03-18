@@ -1,0 +1,64 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-5">
+
+    <!-- First + Last name row -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1">
+            <label class="text-sm font-medium text-gray-700">First Name</label>
+            <input pInputText formControlName="firstName" placeholder="Alice" class="w-full" />
+            @if (isInvalid('firstName')) {
+            <small class="text-red-500">First name is required</small>
+            }
+        </div>
+
+        <div class="flex flex-col gap-1">
+            <label class="text-sm font-medium text-gray-700">Last Name</label>
+            <input pInputText formControlName="lastName" placeholder="Martin" class="w-full" />
+            @if (isInvalid('lastName')) {
+            <small class="text-red-500">Last name is required</small>
+            }
+        </div>
+    </div>
+
+    <!-- Email -->
+    <div class="flex flex-col gap-1">
+        <label class="text-sm font-medium text-gray-700">Email</label>
+        <input pInputText type="email" formControlName="email" placeholder="alice@company.com" class="w-full" />
+        @if (isInvalid('email')) {
+        <small class="text-red-500">Valid email is required</small>
+        }
+    </div>
+
+    <!-- Role + Status row -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1">
+            <label class="text-sm font-medium text-gray-700">Role</label>
+            <p-select formControlName="role" [options]="roleOptions" optionLabel="label" optionValue="value"
+                placeholder="Select role" styleClass="w-full" />
+            @if (isInvalid('role')) {
+            <small class="text-red-500">Role is required</small>
+            }
+        </div>
+
+        <div class="flex flex-col gap-1">
+            <label class="text-sm font-medium text-gray-700">Status</label>
+            <p-select formControlName="status" [options]="statusOptions" optionLabel="label" optionValue="value"
+                placeholder="Select status" styleClass="w-full" />
+            @if (isInvalid('status')) {
+            <small class="text-red-500">Status is required</small>
+            }
+        </div>
+    </div>
+
+    <!-- Error message -->
+    @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()" styleClass="w-full" />
+    }
+
+    <!-- Actions -->
+    <div class="flex gap-3 justify-end pt-2">
+        <p-button type="button" label="Cancel" severity="secondary" [text]="true" (onClick)="cancelled.emit()" />
+        <p-button type="submit" [label]="submitLabel()" icon="pi pi-check" [loading]="saving()"
+            [disabled]="form.invalid || saving()" />
+    </div>
+
+</form>

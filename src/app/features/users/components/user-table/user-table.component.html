@@ -1,0 +1,54 @@
+<!-- Loading skeleton -->
+@if (loading()) {
+<div class="flex flex-col gap-3">
+    @for (i of skeletonRows; track i) {
+    <p-skeleton height="3rem" borderRadius="8px" />
+    }
+</div>
+} @else {
+<p-table [value]="users()" [rowHover]="true" styleClass="p-datatable-sm" [tableStyle]="{ 'min-width': '50rem' }">
+    <ng-template #header>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th class="text-center">Actions</th>
+        </tr>
+    </ng-template>
+
+    <ng-template #body let-user>
+        <tr>
+            <td class="font-medium text-gray-800">{{ user.firstName }} {{ user.lastName }}</td>
+            <td class="text-gray-600">{{ user.email }}</td>
+            <td>
+                <p-tag [value]="user.role | titlecase" [severity]="user.role === 'admin' ? 'success' : 'info'" />
+            </td>
+            <td>
+                <app-user-status-badge [status]="user.status" />
+            </td>
+            <td class="text-gray-500 text-sm">{{ user.createdAt }}</td>
+            <td>
+                <div class="flex gap-2 justify-center">
+                    <!-- View/Edit: all roles -->
+                    <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info" pTooltip="Edit user"
+                        [routerLink]="['/users', user.id]" />
+                    <!-- Delete: admin only -->
+                    <p-button *hasRole="'admin'" icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                        pTooltip="Delete user" (onClick)="deleteClicked.emit(user)" />
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+
+    <ng-template #empty>
+        <tr>
+            <td colspan="6" class="text-center text-gray-400 py-8">
+                <i class="pi pi-inbox text-3xl block mb-2"></i>
+                No users found
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
+}
