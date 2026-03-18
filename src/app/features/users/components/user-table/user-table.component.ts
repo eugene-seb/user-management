@@ -10,6 +10,7 @@ import { ButtonModule } from 'primeng/button';
 import { SkeletonModule } from 'primeng/skeleton';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
+import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
   selector: 'app-user-table',
@@ -21,6 +22,7 @@ import { TagModule } from 'primeng/tag';
     ButtonModule,
     TagModule,
     SkeletonModule,
+    TooltipModule,
     UserStatusBadgeComponent,
     HasRoleDirective,
     TitleCasePipe,

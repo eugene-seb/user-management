@@ -2,11 +2,14 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { TopbarComponent } from './topbar/topbar.component';
+import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, SidebarComponent, TopbarComponent],
+  imports: [RouterOutlet, SidebarComponent, TopbarComponent, ToastModule],
+  providers: [MessageService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex h-screen overflow-hidden bg-gray-50">
@@ -20,6 +23,7 @@ import { TopbarComponent } from './topbar/topbar.component';
 
         <!-- Page content -->
         <main class="flex-1 overflow-y-auto p-6">
+          <p-toast position="top-right" />
           <router-outlet />
         </main>
       </div>
@@ -28,7 +32,6 @@ import { TopbarComponent } from './topbar/topbar.component';
 })
 export class MainLayoutComponent {
   readonly sidebarExpanded = signal(true);
-
   toggleSidebar(): void {
     this.sidebarExpanded.update((v) => !v);
   }
