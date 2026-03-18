@@ -8,7 +8,7 @@ export const AUTH_LAYOUT_ROUTES: Routes = [
     children: [
       {
         path: '',
-        //loadChildren: () => import('../../features/auth/routes').then((r) => r.AUTH_ROUTES),
+        loadChildren: () => import('../../features/auth/routes').then((r) => r.AUTH_ROUTES),
       },
     ],
   },

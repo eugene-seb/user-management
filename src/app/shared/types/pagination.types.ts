@@ -3,7 +3,7 @@ export interface PaginationParams {
     perPage: number;
 }
 
-export interface PageResult<T> {
+export interface PagedResult<T> {
     data: T[];
     total: number;
     page: number;

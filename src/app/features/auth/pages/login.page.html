@@ -1,0 +1,46 @@
+<div>
+    <h2 class="text-xl font-bold text-gray-800 mb-1">Welcome back</h2>
+    <p class="text-sm text-gray-500 mb-6">Sign in to your account</p>
+
+    <!-- Error message -->
+    @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()" styleClass="w-full mb-4" />
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+
+        <!-- Email -->
+        <div class="flex flex-col gap-1">
+            <label class="text-sm font-medium text-gray-700">Email</label>
+                <input pInputText type="email" formControlName="email" placeholder="admin@demo.com" class="w-full"
+                    [class.ng-invalid]="isInvalid('email')" />
+            @if (isInvalid('email')) {
+            <small class="text-red-500">Valid email is required</small>
+            }
+        </div>
+
+        <!-- Password -->
+        <div class="flex flex-col gap-1">
+            <label class="text-sm font-medium text-gray-700">Password</label>
+            <p-password formControlName="password" placeholder="••••••••" [feedback]="false" [toggleMask]="true"
+                styleClass="w-full" inputStyleClass="w-full" [class.ng-invalid]="isInvalid('password')" />
+            @if (isInvalid('password')) {
+            <small class="text-red-500">Password is required</small>
+            }
+        </div>
+
+        <!-- Submit -->
+        <p-button type="submit" label="Sign In" icon="pi pi-sign-in" styleClass="w-full mt-2" [loading]="loading()"
+            [disabled]="form.invalid || loading()" />
+
+    </form>
+
+    <p-divider />
+
+    <!-- Demo credentials hint -->
+    <div class="bg-gray-50 rounded-lg p-3 text-xs text-gray-500 space-y-1">
+        <p class="font-semibold text-gray-600 mb-2">Demo credentials</p>
+        <p><span class="font-medium">Admin:</span> admin@demo.com / admin123</p>
+        <p><span class="font-medium">Viewer:</span> viewer@demo.com / viewer123</p>
+    </div>
+</div>
