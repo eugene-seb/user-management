@@ -12,7 +12,7 @@ import { MessageService } from 'primeng/api';
   providers: [MessageService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="flex h-screen overflow-hidden bg-gray-50">
+    <div class="flex h-screen overflow-hidden bg-gray-50 dark:bg-gray-950">
       <!-- Sidebar -->
       <app-sidebar [expanded]="sidebarExpanded()" />
 

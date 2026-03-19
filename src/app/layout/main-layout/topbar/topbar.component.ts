@@ -10,6 +10,7 @@ import { BadgeModule } from 'primeng/badge';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TooltipModule } from 'primeng/tooltip';
+import { ThemeService } from '../../../core/services/theme.service';
 
 @Component({
   selector: 'app-topbar',
@@ -27,8 +28,8 @@ import { TooltipModule } from 'primeng/tooltip';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header
-      class="h-16 bg-white border-b border-gray-200
-                   flex items-center px-6 gap-4 shadow-sm"
+      class="h-16 bg-white dark:bg-gray-900 border-b border-gray-200
+               dark:border-gray-700 flex items-center px-6 gap-4 shadow-sm"
     >
       <!-- Page title (left) -->
       <div class="flex items-center gap-3 min-w-44">
@@ -39,8 +40,8 @@ import { TooltipModule } from 'primeng/tooltip';
           <i class="pi pi-bars text-xl"></i>
         </button>
         <div class="hidden lg:block">
-          <p class="text-xs text-gray-400 font-medium leading-none">User</p>
-          <p class="text-sm font-bold text-gray-800 leading-tight">Management</p>
+          <p class="text-xs text-gray-400 dark:text-gray-500 font-medium leading-none">User</p>
+          <p class="text-sm font-bold text-gray-800 dark:text-gray-100 leading-tight">Management</p>
         </div>
       </div>
 
@@ -63,7 +64,7 @@ import { TooltipModule } from 'primeng/tooltip';
         <!-- Status indicator -->
         <div class="hidden md:flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-          <span class="text-xs font-medium text-gray-600">Status: Online</span>
+          <span class="text-xs font-medium text-gray-600 dark:text-gray-400">Status: Online</span>
         </div>
 
         <!-- Notification bell -->
@@ -84,18 +85,18 @@ import { TooltipModule } from 'primeng/tooltip';
         </button>
 
         <!-- Divider -->
-        <div class="w-px h-6 bg-gray-200"></div>
+        <div class="w-px h-6 bg-gray-200 dark:bg-gray-700"></div>
 
         <!-- User info + avatar -->
         @if (auth.currentUser(); as user) {
           <div class="flex items-center gap-3 cursor-pointer group">
             <div class="hidden md:flex flex-col items-end">
-              <span class="text-sm font-semibold text-gray-800 leading-none">
+              <span class="text-sm font-semibold text-gray-800 dark:text-gray-100 leading-none">
                 {{ user.email }}
               </span>
               <span
-                class="text-xs font-bold tracking-widest
-                           text-gray-400 uppercase mt-0.5"
+                class="text-xs font-bold tracking-widest text-gray-400
+             dark:text-gray-500 uppercase mt-0.5"
               >
                 {{ user.role === 'admin' ? 'Super Admin' : 'Viewer' }}
               </span>
@@ -103,11 +104,20 @@ import { TooltipModule } from 'primeng/tooltip';
             <p-avatar
               [label]="user.email[0].toUpperCase()"
               shape="circle"
-              styleClass="bg-blue-600 text-white font-bold
+              class="bg-blue-600 text-white font-bold
                           ring-2 ring-blue-100 cursor-pointer"
             />
           </div>
         }
+
+        <!-- Dark mode toggle -->
+        <p-button
+          [icon]="theme.icon()"
+          [text]="true"
+          severity="secondary"
+          [pTooltip]="theme.tooltip()"
+          (onClick)="theme.toggle()"
+        />
 
         <!-- Logout -->
         <p-button
@@ -123,6 +133,7 @@ import { TooltipModule } from 'primeng/tooltip';
 })
 export class TopbarComponent {
   readonly auth = inject(AuthService);
+  readonly theme = inject(ThemeService);
   readonly sidebarToggle = output<void>();
   searchTerm = '';
 }

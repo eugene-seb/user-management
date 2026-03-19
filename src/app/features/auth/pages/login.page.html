@@ -23,7 +23,7 @@
         <div class="flex flex-col gap-1">
             <label class="text-sm font-medium text-gray-700">Password</label>
             <p-password formControlName="password" placeholder="••••••••" [feedback]="false" [toggleMask]="true"
-                styleClass="w-full" inputStyleClass="w-full" [class.ng-invalid]="isInvalid('password')" />
+                class="w-full" inputStyleClass="w-full" [class.ng-invalid]="isInvalid('password')" />
             @if (isInvalid('password')) {
             <small class="text-red-500">Password is required</small>
             }

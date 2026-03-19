@@ -15,7 +15,7 @@ import { ButtonModule } from 'primeng/button';
   template: `
     <app-page-header title="Create User" subtitle="Add a new user to the organisation" />
 
-    <div class="bg-white rounded-xl shadow-sm p-6 max-w-2xl">
+    <div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 max-w-2xl">
       <app-user-form
         [saving]="store.saving()"
         [errorMessage]="store.error() ?? ''"

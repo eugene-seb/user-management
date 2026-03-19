@@ -6,9 +6,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-gray-800">{{ title() }}</h1>
+      <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">{{ title() }}</h1>
       @if (subtitle()) {
-        <p class="text-sm text-gray-500 mt-1">{{ subtitle() }}</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ subtitle() }}</p>
       }
     </div>
   `,

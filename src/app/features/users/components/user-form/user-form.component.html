@@ -33,7 +33,7 @@
         <div class="flex flex-col gap-1">
             <label class="text-sm font-medium text-gray-700">Role</label>
             <p-select formControlName="role" [options]="roleOptions" optionLabel="label" optionValue="value"
-                placeholder="Select role" styleClass="w-full" />
+                placeholder="Select role" class="w-full" />
             @if (isInvalid('role')) {
             <small class="text-red-500">Role is required</small>
             }
@@ -42,7 +42,7 @@
         <div class="flex flex-col gap-1">
             <label class="text-sm font-medium text-gray-700">Status</label>
             <p-select formControlName="status" [options]="statusOptions" optionLabel="label" optionValue="value"
-                placeholder="Select status" styleClass="w-full" />
+                placeholder="Select status" class="w-full" />
             @if (isInvalid('status')) {
             <small class="text-red-500">Status is required</small>
             }

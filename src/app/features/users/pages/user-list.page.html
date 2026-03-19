@@ -6,15 +6,15 @@
 </div>
 
 <!-- Filters -->
-<div class="bg-white rounded-xl shadow-sm p-4 mb-4 flex flex-wrap gap-3">
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-4 mb-4 flex flex-wrap gap-3">
     <input pInputText [(ngModel)]="searchTerm" placeholder="Search by email..." class="flex-1 min-w-48"
         (input)="onSearch()" />
 
     <p-select [(ngModel)]="selectedRole" [options]="roleOptions" optionLabel="label" optionValue="value"
-        placeholder="All roles" [showClear]="true" styleClass="min-w-36" (onChange)="onFilterChange()" />
+        placeholder="All roles" [showClear]="true" class="min-w-36" (onChange)="onFilterChange()" />
 
     <p-select [(ngModel)]="selectedStatus" [options]="statusOptions" optionLabel="label" optionValue="value"
-        placeholder="All statuses" [showClear]="true" styleClass="min-w-36" (onChange)="onFilterChange()" />
+        placeholder="All statuses" [showClear]="true" class="min-w-36" (onChange)="onFilterChange()" />
 </div>
 
 <!-- Error -->
@@ -23,12 +23,12 @@
 }
 
 <!-- Table -->
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm overflow-hidden">
     <app-user-table [users]="store.users()" [loading]="store.loading()" (deleteClicked)="onDeleteUser($event)" />
 </div>
 
 <!-- Paginator -->
 @if (store.total() > 0) {
 <p-paginator [rows]="store.perPage()" [totalRecords]="store.total()" [first]="(store.page() - 1) * store.perPage()"
-    (onPageChange)="onPageChange($event)" styleClass="mt-4 bg-transparent" />
+    (onPageChange)="onPageChange($event)" class="mt-4 bg-transparent" />
 }

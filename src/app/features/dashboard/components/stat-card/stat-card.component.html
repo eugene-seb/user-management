@@ -1,40 +1,38 @@
-<div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100
-                flex flex-col gap-3 hover:shadow-md transition-shadow">
+<div class="bg-white dark:bg-gray-900 rounded-2xl p-5 shadow-sm
+            border border-gray-100 dark:border-gray-800
+            flex flex-col gap-3 hover:shadow-md transition-shadow">
 
-      <!-- Top row: icon + badge -->
-      <div class="flex items-start justify-between">
-        <div class="p-2 rounded-xl"
-             [style.background]="iconBg()">
-          <i [class]="icon() + ' text-xl'"
-             [style.color]="iconColor()"></i>
+    <!-- Top row: icon + badge -->
+    <div class="flex items-start justify-between">
+        <div class="p-2 rounded-xl" [style.background]="iconBg()">
+            <i [class]="icon() + ' text-xl'" [style.color]="iconColor()"></i>
         </div>
         @if (badge()) {
-          <span class="text-xs font-semibold px-2 py-1 rounded-full"
-                [class]="badgeClass()">
+        <span class="text-xs font-semibold px-2 py-1 rounded-full" [class]="badgeClass()">
             {{ badge() }}
-          </span>
+        </span>
         }
-      </div>
-
-      <!-- Label -->
-      <p class="text-xs font-semibold tracking-widest text-gray-400 uppercase">
-        {{ label() }}
-      </p>
-
-      <!-- Value -->
-      @if (splitValues()) {
-        <div class="flex gap-4">
-          @for (item of splitValues(); track item.label) {
-            <div>
-              <p class="text-2xl font-bold text-gray-900">{{ item.value }}</p>
-              <p class="text-xs text-gray-400">{{ item.label }}</p>
-            </div>
-          }
-        </div>
-      } @else {
-        <p class="text-3xl font-bold text-gray-900">
-          {{ value() | number }}
-        </p>
-      }
-
     </div>
+
+    <!-- Label -->
+    <p class="text-xs font-semibold tracking-widest text-gray-400 dark:text-gray-500 uppercase">
+        {{ label() }}
+    </p>
+
+    <!-- Value -->
+    @if (splitValues()) {
+    <div class="flex gap-4">
+        @for (item of splitValues(); track item.label) {
+        <div>
+            <p class="text-2xl font-bold text-gray-900 dark:text-gray-50">{{ item.value }}</p>
+            <p class="text-xs text-gray-400">{{ item.label }}</p>
+        </div>
+        }
+    </div>
+    } @else {
+    <p class="text-3xl font-bold text-gray-900 dark:text-gray-50">
+        {{ value() | number }}
+    </p>
+    }
+
+</div>
