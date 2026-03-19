@@ -1,47 +1,115 @@
-import { TitleCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
-import { AvatarModule } from 'primeng/avatar';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
+import { FormsModule } from '@angular/forms';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
 import { AuthService } from '../../../core/auth/auth.service';
+
+// PrimeNG
+import { AvatarModule } from 'primeng/avatar';
+import { BadgeModule } from 'primeng/badge';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
+import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [ButtonModule, AvatarModule, TagModule, TitleCasePipe],
+  imports: [
+    FormsModule,
+    IconFieldModule,
+    InputIconModule,
+    ButtonModule,
+    AvatarModule,
+    InputTextModule,
+    BadgeModule,
+    TooltipModule,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header
-      class="h-16 bg-white border-b border-gray-200 flex items-center
-                   justify-between px-6 shadow-sm"
+      class="h-16 bg-white border-b border-gray-200
+                   flex items-center px-6 gap-4 shadow-sm"
     >
-      <!-- Left: toggle + app name -->
-      <div class="flex items-center gap-3">
+      <!-- Page title (left) -->
+      <div class="flex items-center gap-3 min-w-44">
         <button
-          class="text-gray-500 hover:text-gray-700 transition-colors"
+          class="text-gray-400 hover:text-gray-600 transition-colors lg:hidden"
           (click)="sidebarToggle.emit()"
         >
           <i class="pi pi-bars text-xl"></i>
         </button>
-        <span class="font-semibold text-gray-700 hidden md:block"> User Management </span>
+        <div class="hidden lg:block">
+          <p class="text-xs text-gray-400 font-medium leading-none">User</p>
+          <p class="text-sm font-bold text-gray-800 leading-tight">Management</p>
+        </div>
       </div>
 
-      <!-- Right: role badge + user info + logout -->
-      <div class="flex items-center gap-4">
+      <!-- Search bar (center) -->
+      <div class="flex-1 max-w-md">
+        <p-iconfield>
+          <p-inputicon class="pi pi-search" />
+          <input
+            pInputText
+            type="text"
+            [(ngModel)]="searchTerm"
+            placeholder="Search users, emails, roles..."
+            class="w-full text-sm bg-gray-50 focus:bg-white transition-colors"
+          />
+        </p-iconfield>
+      </div>
+
+      <!-- Right section -->
+      <div class="flex items-center gap-4 ml-auto">
+        <!-- Status indicator -->
+        <div class="hidden md:flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+          <span class="text-xs font-medium text-gray-600">Status: Online</span>
+        </div>
+
+        <!-- Notification bell -->
+        <button
+          class="relative text-gray-400 hover:text-gray-600 transition-colors"
+          pTooltip="Notifications"
+        >
+          <i class="pi pi-bell text-xl"></i>
+          <span
+            class="absolute -top-1 -right-1 w-2 h-2 bg-red-500
+                       rounded-full border-2 border-white"
+          ></span>
+        </button>
+
+        <!-- Mail -->
+        <button class="text-gray-400 hover:text-gray-600 transition-colors" pTooltip="Messages">
+          <i class="pi pi-envelope text-xl"></i>
+        </button>
+
+        <!-- Divider -->
+        <div class="w-px h-6 bg-gray-200"></div>
+
+        <!-- User info + avatar -->
         @if (auth.currentUser(); as user) {
-          <p-tag
-            [value]="user.role | titlecase"
-            [severity]="user.role === 'admin' ? 'success' : 'info'"
-          />
-          <div class="hidden md:flex flex-col items-end">
-            <span class="text-sm font-medium text-gray-700">{{ user.email }}</span>
+          <div class="flex items-center gap-3 cursor-pointer group">
+            <div class="hidden md:flex flex-col items-end">
+              <span class="text-sm font-semibold text-gray-800 leading-none">
+                {{ user.email }}
+              </span>
+              <span
+                class="text-xs font-bold tracking-widest
+                           text-gray-400 uppercase mt-0.5"
+              >
+                {{ user.role === 'admin' ? 'Super Admin' : 'Viewer' }}
+              </span>
+            </div>
+            <p-avatar
+              [label]="user.email[0].toUpperCase()"
+              shape="circle"
+              styleClass="bg-blue-600 text-white font-bold
+                          ring-2 ring-blue-100 cursor-pointer"
+            />
           </div>
-          <p-avatar
-            [label]="user.email[0].toUpperCase()"
-            shape="circle"
-            styleClass="bg-blue-100 text-blue-700 font-bold"
-          />
         }
+
+        <!-- Logout -->
         <p-button
           icon="pi pi-sign-out"
           [text]="true"
@@ -56,4 +124,5 @@ import { AuthService } from '../../../core/auth/auth.service';
 export class TopbarComponent {
   readonly auth = inject(AuthService);
   readonly sidebarToggle = output<void>();
+  searchTerm = '';
 }

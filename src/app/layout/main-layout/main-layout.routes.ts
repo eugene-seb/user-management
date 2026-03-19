@@ -9,6 +9,11 @@ export const MAIN_LAYOUT_ROUTES: Routes = [
     canActivate: [authGuard],
     children: [
       {
+        path: 'dashboard',
+        loadChildren: () =>
+          import('../../features/dashboard/routes').then((r) => r.DASHBOARD_ROUTES),
+      },
+      {
         path: 'users',
         loadChildren: () => import('../../features/users/routes').then((r) => r.USERS_ROUTES),
       },

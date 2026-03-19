@@ -1,0 +1,18 @@
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-2">
+            <i class="pi pi-chart-line text-blue-500"></i>
+            <h3 class="font-bold text-gray-800 text-lg">User Growth</h3>
+        </div>
+        <span class="text-xs font-semibold bg-green-100 text-green-700
+                     px-3 py-1 rounded-full">
+            +12% this month
+        </span>
+    </div>
+
+    <!-- Chart -->
+    <p-chart type="line" [data]="chartData()" [options]="chartOptions" styleClass="w-full" height="260px" />
+
+</div>

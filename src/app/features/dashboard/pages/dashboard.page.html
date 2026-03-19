@@ -1,0 +1,58 @@
+<!-- Page header -->
+<div class="flex items-start justify-between mb-8">
+    <div>
+        <h1 class="text-4xl font-bold text-gray-900">Overview</h1>
+        <p class="text-gray-500 mt-1">
+            Manage your team and digital workspace permissions.
+        </p>
+    </div>
+    <div class="flex gap-3">
+        <p-button label="Export Data" icon="pi pi-download" severity="secondary" [outlined]="true" />
+        <p-button label="Invite User" icon="pi pi-plus" routerLink="/users/create" />
+    </div>
+</div>
+
+@if (store.loading()) {
+
+<!-- Skeleton stat cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+    @for (i of skeletons; track i) {
+    <p-skeleton height="9rem" borderRadius="16px" />
+    }
+</div>
+<!-- Skeleton charts -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <p-skeleton height="22rem" borderRadius="16px" styleClass="xl:col-span-2" />
+    <p-skeleton height="22rem" borderRadius="16px" />
+</div>
+
+} @else {
+
+<!-- Stat cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+
+    <app-stat-card label="Total Users" icon="pi pi-users" [value]="store.stats()?.totalUsers ?? 0" iconBg="#eff6ff"
+        iconColor="#3b82f6" badge="+12% ↑" [badgePositive]="true" />
+
+    <app-stat-card label="Active Users" icon="pi pi-user-edit" [value]="store.stats()?.activeUsers ?? 0"
+        iconBg="#f0fdf4" iconColor="#22c55e" badge="88% active" [badgePositive]="true" />
+
+    <app-stat-card label="Inactive Users" icon="pi pi-user-minus" [value]="store.stats()?.inactiveUsers ?? 0"
+        iconBg="#fef2f2" iconColor="#ef4444" badge="-2.4%" [badgePositive]="false" />
+
+    <app-stat-card label="Role Split" icon="pi pi-shield" iconBg="#faf5ff" iconColor="#a855f7" [splitValues]="[
+            { label: 'Admins',  value: store.stats()?.adminCount  ?? 0 },
+            { label: 'Viewers', value: store.stats()?.viewerCount ?? 0 }
+          ]" />
+
+</div>
+
+<!-- Charts row -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <div class="xl:col-span-2">
+        <app-growth-chart [dataPoints]="store.growth()" />
+    </div>
+    <app-role-chart [stats]="store.stats()" />
+</div>
+
+}
