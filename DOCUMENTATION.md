@@ -780,5 +780,6 @@ Demo credentials:
 
 ---
 
-*Generated for User Management — Enterprise Angular 20 Reference Implementation*
+*Built with ❤️*
+
 *Stack: Angular 20.3 · PrimeNG 20.4 · TailwindCSS 4.2 · TypeScript 5.9*
