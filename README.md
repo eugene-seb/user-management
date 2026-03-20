@@ -42,7 +42,10 @@ answer the question: *"How should we do this in production?"*
 
 ---
 
-![UI](./public/ui_dashboard.jpeg)
+![UI](./public/ui_dashboard_dark.jpeg)
+
+
+![UI](./public/ui_users_table.jpeg)
 
 ## Getting Started
 
